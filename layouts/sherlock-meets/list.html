@@ -95,4 +95,40 @@
 {{- end }}
 {{- end }}
 
+<script>
+/* Centre each portrait pair (Holmes and the figure) in its circle. The
+   silhouettes stand at different places in each image, so measure where the
+   dark pixels are and shift the image so they sit in the middle. */
+(function () {
+  function fit(img) {
+    var w = img.naturalWidth, h = img.naturalHeight;
+    if (!w || !h) return;
+    var c = document.createElement('canvas');
+    var s = Math.min(1, 200 / w);
+    c.width = Math.round(w * s); c.height = Math.round(h * s);
+    var ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    var px;
+    try { px = ctx.getImageData(0, 0, c.width, c.height).data; } catch (e) { return; }
+    var x0 = c.width, x1 = -1, y0 = c.height, y1 = -1;
+    for (var y = 0; y < c.height; y++) for (var x = 0; x < c.width; x++) {
+      var i = (y * c.width + x) * 4;
+      if (px[i + 3] > 128 && px[i] + px[i + 1] + px[i + 2] < 300) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+    if (x1 < 0) return;
+    var cx = (x0 + x1 + 1) / 2 / c.width, cy = (y0 + y1 + 1) / 2 / c.height;
+    // Let the pair fill about 72 % of the circle's width, but never zoom in past 118 %.
+    var pairW = (x1 - x0 + 1) / c.width;
+    var width = Math.min(118, 72 / pairW);
+    img.style.width = width.toFixed(1) + '%';
+    img.style.transform = 'translate(' + ((0.5 - cx) * 100).toFixed(1) + '%,' + ((0.5 - cy) * 100).toFixed(1) + '%)';
+  }
+  document.querySelectorAll('.meets-silhouette img').forEach(function (img) {
+    if (img.complete && img.naturalWidth) fit(img);
+    else img.addEventListener('load', function () { fit(img); });
+  });
+})();
+</script>
 {{- end }}{{/* end main */}}
