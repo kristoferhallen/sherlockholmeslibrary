@@ -1,0 +1,31 @@
+{{- /*
+  Where a review sits in its series, shown above the review text: "Book 11 of 19",
+  where to start, the next book, and a link to the reading guide. Only for series
+  with a guide (content/guides/), since the guide knows the full list.
+  Usage: {{ partial "series-place.html" . }} (context: a review)
+*/ -}}
+{{- $p := . }}
+{{- with .Params.series }}
+{{- $series := . }}
+{{- $guide := "" }}
+{{- with site.GetPage "/guides" }}
+  {{- range .Pages }}{{ if eq (.Params.guide_series | default "" | urlize) ($series | urlize) }}{{ $guide = . }}{{ end }}{{ end }}
+{{- end }}
+{{- with $guide }}
+{{- $books := partial "guide-books.html" $series }}
+{{- $n := int ($p.Params.series_order | default 0) }}
+{{- $first := index (where $books "Params.series_order" 1) 0 }}
+{{- $next := index (where $books "Params.series_order" (add $n 1)) 0 }}
+<aside class="series-place" aria-label="Place in the series">
+  <p>
+    {{- if $n }}<b>{{ $series }}, book {{ $n }} of {{ len $books }}.</b>{{ else }}<b>{{ $series }}</b> ({{ len $books }} books).{{ end }}
+    {{- if eq $n 1 }} The place to start.
+    {{- else if $first }}{{ with $first }} Start with {{ if eq .Type "posts" }}<a href="{{ .RelPermalink }}">#1, {{ .Params.book_title | default .Title }}</a>{{ else }}#1, {{ .Params.book_title | default .Title }}{{ end }}.{{ end }}
+    {{- end }}
+    {{- with $next }} Next: {{ if eq .Type "posts" }}<a href="{{ .RelPermalink }}">#{{ .Params.series_order }}, {{ .Params.book_title | default .Title }}</a>{{ else }}#{{ .Params.series_order }}, {{ .Params.book_title | default .Title }} (not yet reviewed){{ end }}.
+    {{- end }}
+    <a class="series-place-guide" href="{{ $guide.RelPermalink }}">Reading guide →</a>
+  </p>
+</aside>
+{{- end }}
+{{- end }}

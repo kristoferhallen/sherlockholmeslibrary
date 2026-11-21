@@ -9,7 +9,7 @@
 {{- if ge $grade 10 }}{{ $gradeClass = "grade-top" }}
 {{- else if ge $grade 7 }}{{ $gradeClass = "grade-high" }}
 {{- else if lt $grade 5 }}{{ $gradeClass = "grade-low" }}{{ end }}
-<li class="book-row"
+<li class="book-row"{{ if .Params.not_a_book }} data-not-a-book{{ end }}
     data-author="{{ .Params.author_last | lower }}" data-letter="{{ $letter }}"
     {{- if .Params.not_a_book }} data-unranked{{ end }}
     data-title="{{ $title | lower }}" data-order="{{ $order }}" data-grade="{{ $grade }}" data-date="{{ .Date.Format "2006-01-02" }}"

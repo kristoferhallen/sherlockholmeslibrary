@@ -1,0 +1,33 @@
+{{- /*
+  "New here?" picks on the home page, from data/start_here.yaml.
+  Answers the first-time visitor's question: which ones are the best?
+*/ -}}
+{{- with hugo.Data.start_here }}
+<section class="start-here" aria-labelledby="start-here-title">
+  <h2 id="start-here-title">New here? Start with these</h2>
+  <ol class="start-here-list">
+    {{- range . }}
+    {{- $why := .why }}
+    {{- with site.GetPage (strings.TrimSuffix "/" .url) }}
+    {{- $g := int .Params.grade }}
+    <li>
+      <a class="start-here-item" href="{{ .RelPermalink }}">
+        {{- partial "responsive-cover.html" (dict "page" . "width" 64 "alt" "") }}
+        <span class="start-here-text">
+          <span class="start-here-title">{{ .Params.book_title | default .Title }}</span>
+          <span class="start-here-meta">{{ .Params.author }} · <b>{{ $g }}/10</b></span>
+          <span class="start-here-why">{{ $why }}</span>
+        </span>
+      </a>
+    </li>
+    {{- else }}
+    {{- warnf "start_here.yaml: no review at %s" .url }}
+    {{- end }}
+    {{- end }}
+  </ol>
+  <p class="start-here-more">
+    <a href="{{ "/top-books/" | relURL }}">All books by rating →</a>
+    <a href="{{ "/guides/" | relURL }}">Series in reading order →</a>
+  </p>
+</section>
+{{- end }}

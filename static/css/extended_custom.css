@@ -18,11 +18,21 @@
   --rr-nav-sep:  #6A4030;
   --rr-acc2:     #C4724A;
   --rr-acc3:     #D4956A;
+
+  /* Sherlock Meets map: one colour per group */
+  --mm-real:       #8B3A2C;
+  --mm-detectives: #3F6B5A;
+  --mm-gothic:     #5B4A7A;
+  --mm-line:       #C9B79A;
 }
 
 /* :root raises specificity to match PaperMod's own :root[data-theme="dark"],
    so these colours win (this file loads after the theme). */
 :root[data-theme="dark"] {
+  --mm-real:       #D4825A;
+  --mm-detectives: #6FA890;
+  --mm-gothic:     #9C88C4;
+  --mm-line:       #5A4634;
   --theme:     #1C1610;
   --entry:     #261E16;
   --primary:   #C4724A;
@@ -1494,3 +1504,79 @@ body > .header { display: none; }
   .book-index-sort { width: 100%; }
   .book-row-meta { white-space: normal; }
 }
+
+/* ---------- Sherlock Meets: map (layouts/partials/meets-map.html, static/js/meets-map.js) ---------- */
+.meets-map { margin: .5rem 0 1rem; }
+.meets-map-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .85rem; color: var(--secondary); margin-bottom: .5rem; }
+.meets-map-key::before {
+  content: ""; display: inline-block; width: .8em; height: .8em; border-radius: 50%;
+  margin-right: .35em; vertical-align: -.05em; border: 2px solid currentColor;
+}
+.meets-map-key--real::before { border-color: var(--mm-real); }
+.meets-map-key--detectives::before { border-color: var(--mm-detectives); }
+.meets-map-key--gothic::before { border-color: var(--mm-gothic); }
+.meets-map-key--book::before { width: .55em; height: .55em; background: var(--secondary); border-color: var(--secondary); }
+.meets-map-canvas { background: var(--entry); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.meets-map-canvas:empty { display: none; }
+.meets-map-svg { display: block; width: 100%; height: auto; }
+.meets-map-svg a { box-shadow: none; cursor: pointer; }
+.mm-link { stroke: var(--mm-line); stroke-width: 1.4; transition: opacity .15s; }
+.mm-face { fill: #fff; }
+.mm-ring { fill: none; stroke-width: 3; }
+.mm-real .mm-ring { stroke: var(--mm-real); }
+.mm-detectives .mm-ring { stroke: var(--mm-detectives); }
+.mm-gothic .mm-ring { stroke: var(--mm-gothic); }
+.mm-initial { font-family: 'Lora', serif; font-size: 22px; fill: var(--border); }
+.mm-dot { fill: var(--secondary); stroke: var(--entry); stroke-width: 2; }
+.mm-label { font-family: inherit; fill: var(--content); paint-order: stroke; stroke: var(--entry); stroke-width: 4px; stroke-linejoin: round; }
+.mm-label-figure { font-size: 13px; font-weight: 600; }
+.mm-label-book { font-size: 12px; fill: var(--secondary); font-style: italic; }
+.mm-node { transition: opacity .15s; }
+.has-focus .mm-node:not(.is-on), .has-focus .mm-link:not(.is-on) { opacity: .15; }
+.mm-link.is-on { stroke: var(--primary); stroke-width: 2.2; }
+.mm-book.is-on .mm-dot { fill: var(--primary); }
+.mm-node:focus { outline: none; }
+.mm-node:focus-visible .mm-ring, .mm-node:focus-visible .mm-dot { stroke: var(--primary); stroke-width: 4; }
+@media (max-width: 640px) {
+  .mm-label-figure { font-size: 12px; }
+  .mm-label-book { font-size: 11px; }
+}
+.mm-divider { stroke: var(--border); stroke-dasharray: 3 4; }
+.mm-caption { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; fill: var(--secondary); }
+.meets-map-link { margin: 1.2rem 0 0; font-size: .95rem; }
+.meets-map-link a { color: var(--primary); border-bottom: 1px solid var(--border); }
+.meets-map-link a:hover { border-bottom-color: var(--primary); }
+
+/* ---------- Home: "New here? Start with these" (layouts/partials/start-here.html) ---------- */
+.start-here { margin: 0 0 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+.start-here h2 {
+  font-size: .72rem; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--primary); margin: 0 0 .9rem;
+}
+.start-here-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.start-here-list li { margin: 0; }
+.start-here-item {
+  display: flex; gap: .9rem; align-items: flex-start; padding: .6rem .7rem;
+  background: var(--entry); border: 1px solid var(--border); border-radius: 6px;
+  box-shadow: none; color: var(--content);
+}
+.start-here-item:hover { border-color: var(--primary); }
+.start-here-item picture, .start-here-item img { flex: 0 0 48px; width: 48px; height: auto; border-radius: 2px; margin: 0; }
+.start-here-text { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.start-here-title { font-family: 'Lora', serif; font-weight: 600; line-height: 1.3; }
+.start-here-meta { font-size: .85rem; color: var(--secondary); }
+.start-here-meta b { color: var(--primary); }
+.start-here-why { font-size: .92rem; line-height: 1.45; margin-top: .15rem; }
+.start-here-more { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: .9rem 0 0; font-size: .95rem; }
+.start-here-more a { color: var(--primary); box-shadow: none; border-bottom: 1px solid var(--border); }
+.start-here-more a:hover { border-bottom-color: var(--primary); }
+
+/* ---------- Review: place in the series (layouts/partials/series-place.html) ---------- */
+.series-place {
+  margin: 0 0 1.4rem; padding: .7rem 1rem; font-size: .95rem; line-height: 1.55;
+  background: var(--entry); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 4px;
+}
+.series-place p { margin: 0; }
+.series-place a { color: var(--primary); box-shadow: none; border-bottom: 1px solid var(--border); }
+.series-place a:hover { border-bottom-color: var(--primary); }
+.series-place-guide { white-space: nowrap; margin-left: .3rem; font-weight: 600; }

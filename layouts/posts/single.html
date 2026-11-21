@@ -46,19 +46,15 @@
       </div>
       {{- end }}
 
-      {{- with .Params.tags }}
-      <div class="post-tags-inline">
-        {{- range . }}
-        <a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="tag-chip">{{ . }}</a>
-        {{- end }}
-      </div>
-      {{- end }}
+      {{- partial "tag-chips.html" (dict "tags" .Params.tags "class" "post-tags-inline") }}
 
       {{- if .Date }}
       <p class="review-date">Reviewed {{ .Date.Format "January 2, 2006" }}</p>
       {{- end }}
     </div>
   </div>
+
+  {{- partial "series-place.html" . }}
 
   <div class="post-content">
     {{- if not (.Param "disableAnchoredHeadings") }}

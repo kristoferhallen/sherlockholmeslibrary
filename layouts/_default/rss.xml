@@ -33,7 +33,10 @@
 {{- $pctx := . }}
 {{- if .IsHome }}{{ $pctx = site }}{{ end }}
 {{- $pages := slice }}
-{{- if or $.IsHome $.IsSection }}
+{{- if $.IsHome }}
+{{- /* Only reviews: guides and other pages have no date and would show as year 1. */}}
+{{- $pages = where site.RegularPages "Section" "posts" }}
+{{- else if $.IsSection }}
 {{- $pages = $pctx.RegularPages }}
 {{- else }}
 {{- $pages = $pctx.Pages }}

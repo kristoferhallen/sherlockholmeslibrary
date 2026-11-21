@@ -1,0 +1,12 @@
+# "New here? Start with these" on the home page (layouts/partials/start-here.html).
+# Hand-picked: one line each on who the book is for. Order = order on the page.
+- url: /posts/the-seven-per-cent-solution/
+  why: The classic. Watson takes Holmes to Sigmund Freud in Vienna.
+- url: /posts/art-in-the-blood/
+  why: For readers who want Holmes as Conan Doyle wrote him, with Mycroft and a chase across Paris.
+- url: /posts/the-house-of-silk/
+  why: The novel the Conan Doyle Estate commissioned. A safe gift.
+- url: /posts/sherlock-holmes-the-thinking-engine/
+  why: Holmes against a machine that claims to think better than he does.
+- url: /posts/sherlock-holmes-and-mr-hyde/
+  why: For fans of gothic horror. Dr Jekyll asks Holmes to clear Edward Hyde.

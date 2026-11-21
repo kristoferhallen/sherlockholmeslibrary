@@ -24,6 +24,10 @@
   {{- end }}
 </nav>
 
+{{- with site.GetPage "/sherlock-meets/map" }}
+<p class="meets-map-link"><a href="{{ .RelPermalink }}">See everyone on one map: who meets whom, and in which books&nbsp;→</a></p>
+{{- end }}
+
 {{- range .Params.groups }}
 {{- $members := where $people "group" .id }}
 {{- if $members }}

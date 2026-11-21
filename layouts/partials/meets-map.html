@@ -1,0 +1,57 @@
+{{- /*
+  Map of the Holmes universe (/sherlock-meets/map/): every figure and every
+  review they appear in, drawn as a network by static/js/meets-map.js.
+  The data comes from data/sherlockmeets.yaml at build time, so the map
+  grows when a figure or book is added. The Sherlock Meets page is the
+  accessible version; figures on the map link to their entries there.
+  Usage: {{ partial "meets-map.html" . }} (any context)
+*/ -}}
+{{- $people := hugo.Data.sherlockmeets }}
+{{- $meets := site.GetPage "/sherlock-meets" }}
+{{- $figures := slice }}
+{{- $books := dict }}
+{{- range $people }}
+  {{- $thumb := "" }}
+  {{- with .image }}
+    {{- with resources.Get (printf "images/sherlock-meets/%s" .) }}
+      {{- $thumb = (.Resize "160x webp q80").RelPermalink }}
+    {{- end }}
+  {{- end }}
+  {{- $ids := slice }}
+  {{- range .books }}
+    {{- $id := .url }}
+    {{- $ids = $ids | append $id }}
+    {{- if not (index $books $id) }}
+      {{- $review := site.GetPage (strings.TrimSuffix "/" .url) }}
+      {{- $grade := 0 }}
+      {{- $href := .url }}
+      {{- with $review }}
+        {{- $href = .RelPermalink }}
+        {{- with .Params.grade }}{{ $grade = int . }}{{ end }}
+      {{- end }}
+      {{- $books = merge $books (dict $id (dict "id" $id "title" .title "url" $href "grade" $grade)) }}
+    {{- end }}
+  {{- end }}
+  {{- $figures = $figures | append (dict
+      "name" .name
+      "group" .group
+      "href" (printf "%s#%s" $meets.RelPermalink (partial "meets-anchor.html" .name))
+      "image" $thumb
+      "books" $ids) }}
+{{- end }}
+{{- $bookList := slice }}
+{{- range $books }}{{ $bookList = $bookList | append . }}{{ end }}
+
+<section class="meets-map">
+  <div class="meets-map-legend" aria-hidden="true">
+    {{- range $meets.Params.groups }}
+    <span class="meets-map-key meets-map-key--{{ .id }}">{{ .title }}</span>
+    {{- end }}
+    <span class="meets-map-key meets-map-key--book">Book</span>
+  </div>
+  <div class="meets-map-canvas" id="meets-map" role="img"
+       aria-label="Network of {{ len $figures }} figures and the {{ len $bookList }} books they appear in. The same information is listed on the Sherlock Meets page.">
+  </div>
+  <script type="application/json" id="meets-map-data">{{ dict "figures" $figures "books" $bookList | jsonify | safeJS }}</script>
+</section>
+<script src="{{ "/js/meets-map.js" | relURL }}?v=7" defer></script>

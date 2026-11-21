@@ -49,6 +49,7 @@
 
 {{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
 {{- partial "home_info.html" . }}
+{{- partial "start-here.html" . }}
 {{- end }}
 
 {{- $term := .Data.Term }}
@@ -103,13 +104,7 @@
       <p>{{ $page.Summary | plainify | htmlUnescape }}{{ if $page.Truncated }}…{{ end }}</p>
     </div>
     {{- end }}
-    {{- with $page.Params.tags }}
-    <div class="entry-tags">
-      {{- range . }}
-      <a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="tag-chip">{{ . }}</a>
-      {{- end }}
-    </div>
-    {{- end }}
+    {{- partial "tag-chips.html" (dict "tags" $page.Params.tags "class" "entry-tags") }}
   </div>
   <a class="entry-link" aria-label="post link to {{ $page.Title | plainify }}" href="{{ $page.Permalink }}"></a>
 </article>

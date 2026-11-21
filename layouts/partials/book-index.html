@@ -24,7 +24,7 @@
       <a href="{{ "/books/" | relURL }}#newest" data-sort="newest">Newest</a>
     </div>
   </div>
-  <p class="book-index-count" aria-live="polite"><span>{{ len $posts }}</span> books</p>
+  <p class="book-index-count" aria-live="polite"><span>{{ len (where $posts "Params.not_a_book" "!=" true) }}</span> books</p>
   <nav class="book-index-jump" aria-label="Jump to letter"></nav>
 
   <ol class="book-index-list">
@@ -98,7 +98,8 @@
       }
       list.appendChild(r);
     });
-    count.textContent = shown.length;
+    // The count is books only; the Lego book nook is listed but not counted.
+    count.textContent = shown.filter(function (r) { return !r.hasAttribute('data-not-a-book'); }).length;
     empty.hidden = shown.length > 0;
     // A–Z jump links only make sense for the author order.
     jump.textContent = '';

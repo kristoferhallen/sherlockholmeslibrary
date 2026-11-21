@@ -1,0 +1,18 @@
+{{- /*
+  Tag chips for a review: display names from the term pages (content/tags/<slug>/_index.md)
+  instead of raw slugs like "traditional-pastiche". "sherlock-meets" is skipped: reviews
+  already show "Sherlock meets: …" with links to the figures.
+  Usage: {{ partial "tag-chips.html" (dict "tags" .Params.tags "class" "entry-tags") }}
+*/ -}}
+{{- $tags := slice }}
+{{- range .tags }}{{ if ne (lower .) "sherlock-meets" }}{{ $tags = $tags | append . }}{{ end }}{{ end }}
+{{- with $tags }}
+<div class="{{ $.class }}">
+  {{- range . }}
+  {{- $name := . }}
+  {{- with site.GetPage (printf "/tags/%s" (urlize .)) }}{{ $name = .Title }}{{ end }}
+  {{- if eq $name (lower $name) }}{{ $name = humanize $name }}{{ end }}
+  <a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="tag-chip">{{ $name }}</a>
+  {{- end }}
+</div>
+{{- end }}

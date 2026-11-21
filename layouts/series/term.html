@@ -60,13 +60,7 @@
         <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}…{{ end }}</p>
       </div>
       {{- end }}
-      {{- with .Params.tags }}
-      <div class="entry-tags">
-        {{- range . }}
-        <a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="tag-chip">{{ . }}</a>
-        {{- end }}
-      </div>
-      {{- end }}
+      {{- partial "tag-chips.html" (dict "tags" .Params.tags "class" "entry-tags") }}
     </div>
     <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
   </article>
