@@ -215,3 +215,12 @@
       url: "/posts/encountersofsherlockholmes/"
   wikipedia: "https://en.wikipedia.org/wiki/George_Mann_(writer)"
 
+
+- name: "Fernando Pessoa"
+  group: real
+  description: "The Portuguese poet (1888–1935) who wrote under dozens of invented personas, his heteronyms. In 1924 Mary Russell goes undercover with a British film company shooting The Pirates of Penzance in Lisbon, and there she meets Pessoa, hired by the film company as poet and translator."
+  image: "pessoa.jpg"
+  books:
+    - title: "Pirate King"
+      url: "/posts/pirate-king/"
+  wikipedia: "https://en.wikipedia.org/wiki/Fernando_Pessoa"
