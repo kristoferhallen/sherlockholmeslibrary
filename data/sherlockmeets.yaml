@@ -33,6 +33,8 @@
       url: "/posts/the-strange-case-of-the-alchemists-daughter/"
     - title: "European Travel for the Monstrous Gentlewoman"
       url: "/posts/european-travel-for-the-monstrous-gentlewoman/"
+    - title: "The Sinister Mystery of the Mesmerizing Girl"
+      url: "/posts/the-sinister-mystery-of-the-mesmerizing-girl/"
   wikipedia: "https://en.wikipedia.org/wiki/Dr_Jekyll_and_Mr_Hyde_(character)"
 
 - name: "Sigmund Freud"
@@ -74,6 +76,8 @@
       url: "/posts/sherlock-holmes-and-dorian-gray/"
     - title: "European Travel for the Monstrous Gentlewoman"
       url: "/posts/european-travel-for-the-monstrous-gentlewoman/"
+    - title: "The Sinister Mystery of the Mesmerizing Girl"
+      url: "/posts/the-sinister-mystery-of-the-mesmerizing-girl/"
   wikipedia: "https://en.wikipedia.org/wiki/Count_Dracula"
 
 - name: "Mina Harker"
@@ -89,6 +93,8 @@
       url: "/posts/sherlock-holmes-and-dorian-gray/"
     - title: "European Travel for the Monstrous Gentlewoman"
       url: "/posts/european-travel-for-the-monstrous-gentlewoman/"
+    - title: "The Sinister Mystery of the Mesmerizing Girl"
+      url: "/posts/the-sinister-mystery-of-the-mesmerizing-girl/"
   wikipedia: "https://en.wikipedia.org/wiki/Mina_Harker"
 
 - name: "Cthulhu"
@@ -120,6 +126,8 @@
   books:
     - title: "Sherlock Holmes and Dorian Gray"
       url: "/posts/sherlock-holmes-and-dorian-gray/"
+    - title: "The Sinister Mystery of the Mesmerizing Girl"
+      url: "/posts/the-sinister-mystery-of-the-mesmerizing-girl/"
   wikipedia: "https://en.wikipedia.org/wiki/Dorian_Gray"
 
 - name: "Dr. Moreau"
@@ -133,6 +141,8 @@
       url: "/posts/the-strange-case-of-the-alchemists-daughter/"
     - title: "European Travel for the Monstrous Gentlewoman"
       url: "/posts/european-travel-for-the-monstrous-gentlewoman/"
+    - title: "The Sinister Mystery of the Mesmerizing Girl"
+      url: "/posts/the-sinister-mystery-of-the-mesmerizing-girl/"
   wikipedia: "https://en.wikipedia.org/wiki/Doctor_Moreau"
 
 - name: "Rappaccini's Daughter"
@@ -144,6 +154,8 @@
       url: "/posts/the-strange-case-of-the-alchemists-daughter/"
     - title: "European Travel for the Monstrous Gentlewoman"
       url: "/posts/european-travel-for-the-monstrous-gentlewoman/"
+    - title: "The Sinister Mystery of the Mesmerizing Girl"
+      url: "/posts/the-sinister-mystery-of-the-mesmerizing-girl/"
   wikipedia: "https://en.wikipedia.org/wiki/Rappaccini%27s_Daughter"
 
 - name: "Frankenstein's Monster"
@@ -157,6 +169,8 @@
       url: "/posts/the-strange-case-of-the-alchemists-daughter/"
     - title: "European Travel for the Monstrous Gentlewoman"
       url: "/posts/european-travel-for-the-monstrous-gentlewoman/"
+    - title: "The Sinister Mystery of the Mesmerizing Girl"
+      url: "/posts/the-sinister-mystery-of-the-mesmerizing-girl/"
   wikipedia: "https://en.wikipedia.org/wiki/Frankenstein%27s_monster"
 
 - name: "Professor Van Helsing"
@@ -224,3 +238,34 @@
     - title: "Pirate King"
       url: "/posts/pirate-king/"
   wikipedia: "https://en.wikipedia.org/wiki/Fernando_Pessoa"
+
+- name: "Ayesha"
+  group: gothic
+  description: "She-who-must-be-obeyed, the immortal queen of a lost African city in H. Rider Haggard's She (1887), one of the bestselling novels of the Victorian age. Two thousand years old and still waiting for her lover to be reborn. In Theodora Goss's Athena Club series she presides over the Société des Alchimistes, the secret society behind the fathers' experiments."
+  image: "ayesha.png"
+  books:
+    - title: "European Travel for the Monstrous Gentlewoman"
+      url: "/posts/european-travel-for-the-monstrous-gentlewoman/"
+    - title: "The Sinister Mystery of the Mesmerizing Girl"
+      url: "/posts/the-sinister-mystery-of-the-mesmerizing-girl/"
+  wikipedia: "https://en.wikipedia.org/wiki/She:_A_History_of_Adventure"
+
+- name: "Dr Raymond"
+  group: gothic
+  description: "The physician from Arthur Machen's The Great God Pan (1894) whose brain surgery lets a young woman glimpse the god Pan, with consequences that echo through the novella in the form of the sinister Helen Vaughan. In Theodora Goss's Athena Club series he is one of the members of the Société des Alchimistes."
+  image: "drraymond.png"
+  books:
+    - title: "European Travel for the Monstrous Gentlewoman"
+      url: "/posts/european-travel-for-the-monstrous-gentlewoman/"
+    - title: "The Sinister Mystery of the Mesmerizing Girl"
+      url: "/posts/the-sinister-mystery-of-the-mesmerizing-girl/"
+  wikipedia: "https://en.wikipedia.org/wiki/The_Great_God_Pan"
+
+- name: "Queen Tera"
+  group: gothic
+  description: "The ancient Egyptian sorceress-queen from Bram Stoker's The Jewel of Seven Stars (1903), whose mummy an obsessed Egyptologist sets out to bring back to life, guided by a ruby carved with seven stars. In Theodora Goss's Athena Club series the Société des Alchimistes has its own plans for her resurrection."
+  image: "tera.png"
+  books:
+    - title: "The Sinister Mystery of the Mesmerizing Girl"
+      url: "/posts/the-sinister-mystery-of-the-mesmerizing-girl/"
+  wikipedia: "https://en.wikipedia.org/wiki/The_Jewel_of_Seven_Stars"
