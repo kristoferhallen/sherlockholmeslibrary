@@ -926,7 +926,7 @@ body > .header { display: none; }
 /* One character */
 .meets-row {
   display: grid;
-  grid-template-columns: 96px 1fr;
+  grid-template-columns: 128px 1fr;
   gap: 1.2rem;
   padding: 1.1rem .6rem;
   border-bottom: 1px solid var(--tertiary);
@@ -935,8 +935,8 @@ body > .header { display: none; }
 }
 .meets-row:target { background: var(--entry); box-shadow: inset 3px 0 0 var(--rr-acc2); }
 .meets-silhouette {
-  width: 96px;
-  height: 96px;
+  width: 128px;
+  height: 128px;
   border-radius: 50%;
   background: #fff;
   border: 2px solid var(--border);
@@ -945,6 +945,9 @@ body > .header { display: none; }
   align-items: center;
   justify-content: center;
 }
+/* The picture wrapper must not be the flex item, or the img width and the
+   centring script measure against the wrong box. */
+.meets-silhouette picture { display: contents; }
 .meets-silhouette img { width: 118%; max-width: none; height: auto; }
 .meets-silhouette-placeholder { font-family: 'Lora', serif; font-size: 2rem; color: var(--border); }
 
@@ -1016,8 +1019,8 @@ body > .header { display: none; }
   .meets-row { scroll-margin-top: 70px; }
 }
 @media (max-width: 560px) {
-  .meets-row { grid-template-columns: 64px 1fr; gap: .9rem; padding: 1rem .2rem; }
-  .meets-silhouette { width: 64px; height: 64px; }
+  .meets-row { grid-template-columns: 80px 1fr; gap: .9rem; padding: 1rem .2rem; }
+  .meets-silhouette { width: 80px; height: 80px; }
 }
 
 /* ==========================================================================

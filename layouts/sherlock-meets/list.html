@@ -46,10 +46,10 @@
         {{- if not $portrait }}{{ warnf "sherlock-meets: image %q not found in assets/images/sherlock-meets/" . }}{{ end }}
       {{- end }}
       {{- with $portrait }}
-      {{- $img1x := .Resize "120x" }}
-      {{- $img2x := .Resize "240x" }}
+      {{- $img1x := .Resize "160x" }}
+      {{- $img2x := .Resize "320x" }}
       <picture>
-        <source type="image/webp" srcset="{{ (.Resize "120x webp q80").RelPermalink }} 1x, {{ (.Resize "240x webp q80").RelPermalink }} 2x">
+        <source type="image/webp" srcset="{{ (.Resize "160x webp q80").RelPermalink }} 1x, {{ (.Resize "320x webp q80").RelPermalink }} 2x">
         <img src="{{ $img1x.RelPermalink }}"
              srcset="{{ $img1x.RelPermalink }} 1x, {{ $img2x.RelPermalink }} 2x"
              alt="Silhouettes of Sherlock Holmes and {{ $person.name }}"
