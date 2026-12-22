@@ -18,6 +18,14 @@ grenen `feature/unread-affiliate-tip`.
       att H.G. Wells osynlige man är med, kanske i bok 1. Om han finns där:
       lägg taggen `Invisible Man` på rätt recension och en ny person i
       `data/sherlockmeets.yaml` (porträttet visar "?" tills du gör ett).
+- [ ] **Var utspelar sig pastischerna? En karta.** Fält `setting` i varje
+      recension (platser, även inom England, t.ex. Oxford), och en egen
+      karta över alla recensioner, inte bara Sherlock Meets. Underlag:
+      `docs/settings-research.md`. Taggarna med platser (Sweden, Morocco,
+      India …) är för ofullständiga att bygga på.
+- [ ] **Holmes egna kretsar** som fjärde grupp på kartan (Moriarty, Mycroft,
+      Lestrade, Irene Adler …). Kräver att taggarna gås igenom först: Watson
+      är taggad 3 gånger fast han är med nästan överallt.
 - [ ] **Följ upp i Search Console** några veckor efter 2026-10-11: vilka
       sökord sidan visas för, och om ankarna syns som "Hoppa till".
 

@@ -25,11 +25,20 @@
       {{- $review := site.GetPage (strings.TrimSuffix "/" .url) }}
       {{- $grade := 0 }}
       {{- $href := .url }}
+      {{- $author := "" }}
+      {{- $series := "" }}
+      {{- $year := 0 }}
+      {{- $cover := "" }}
       {{- with $review }}
         {{- $href = .RelPermalink }}
         {{- with .Params.grade }}{{ $grade = int . }}{{ end }}
+        {{- with .Params.author }}{{ $author = . }}{{ end }}
+        {{- with .Params.series }}{{ $series = . }}{{ end }}
+        {{- with .Params.publication_year }}{{ $year = int . }}{{ end }}
+        {{- with .Resources.GetMatch "cover.*" }}{{ $cover = (.Resize "96x webp q75").RelPermalink }}{{ end }}
       {{- end }}
-      {{- $books = merge $books (dict $id (dict "id" $id "title" .title "url" $href "grade" $grade)) }}
+      {{- $books = merge $books (dict $id (dict "id" $id "title" .title "url" $href "grade" $grade
+            "author" $author "series" $series "year" $year "cover" $cover)) }}
     {{- end }}
   {{- end }}
   {{- $figures = $figures | append (dict
@@ -43,15 +52,28 @@
 {{- range $books }}{{ $bookList = $bookList | append . }}{{ end }}
 
 <section class="meets-map">
-  <div class="meets-map-legend" aria-hidden="true">
-    {{- range $meets.Params.groups }}
-    <span class="meets-map-key meets-map-key--{{ .id }}">{{ .title }}</span>
-    {{- end }}
-    <span class="meets-map-key meets-map-key--book">Book</span>
+  <div class="mm-controls">
+    <div class="mm-views" role="tablist" aria-label="View">
+      <button type="button" role="tab" class="mm-view is-on" data-view="network" aria-selected="true">Network</button>
+      <button type="button" role="tab" class="mm-view" data-view="matrix" aria-selected="false">Table</button>
+    </div>
+    <div class="mm-filters" aria-label="Filter">
+      {{- range $meets.Params.groups }}
+      <button type="button" class="mm-pill mm-pill--{{ .id }} is-on" data-group="{{ .id }}" aria-pressed="true">{{ .title }}</button>
+      {{- end }}
+      <button type="button" class="mm-pill mm-pill--grade" data-grade="8" aria-pressed="false">Rated 8+</button>
+      <button type="button" class="mm-random" data-random>Random crossover</button>
+    </div>
   </div>
-  <div class="meets-map-canvas" id="meets-map" role="img"
-       aria-label="Network of {{ len $figures }} figures and the {{ len $bookList }} books they appear in. The same information is listed on the Sherlock Meets page.">
+  <div class="mm-stage">
+    <div class="meets-map-canvas" id="meets-map" role="img"
+         aria-label="Network of {{ len $figures }} figures and the {{ len $bookList }} books they appear in. The same information is listed in the table view and on the Sherlock Meets page.">
+    </div>
+    <div class="mm-matrix" id="meets-matrix" hidden></div>
+    <aside class="mm-card" id="meets-card" aria-live="polite">
+      <p class="mm-card-hint">Hover over or tap a figure or a book to open its case file.</p>
+    </aside>
   </div>
-  <script type="application/json" id="meets-map-data">{{ dict "figures" $figures "books" $bookList | jsonify | safeJS }}</script>
+  <script type="application/json" id="meets-map-data">{{ dict "figures" $figures "books" $bookList "groups" $meets.Params.groups | jsonify | safeJS }}</script>
 </section>
-<script src="{{ "/js/meets-map.js" | relURL }}?v=7" defer></script>
+<script src="{{ "/js/meets-map.js" | relURL }}?v=11" defer></script>
